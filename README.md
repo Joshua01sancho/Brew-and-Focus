@@ -1,5 +1,11 @@
 # CSC 4035 Lab 5_Frameworks
 
+> The original lab notes below are retained. The current repository also contains a Brew & Focus engineering foundation in progress; see [the Phase 0 audit](docs/PROJECT_AUDIT.md), [development setup](docs/DEVELOPMENT_SETUP.md), and [task tracker](docs/TASK_TRACKER.md).
+
+## Local preview
+
+With Node.js 22.12+ or 24.x, run `npm run dev:bootstrap` or `npm run dev:tailwind` from the repository root, then open the local URL printed in the terminal. No npm dependencies are required for the static previews. Node 24 is recommended for Prisma commands. See [Development Setup](docs/DEVELOPMENT_SETUP.md).
+
 ## Lab Objectives Covered
 - Used Bootstrap and Tailwind CSS to style responsive layouts.
 - Applied both utility-first (Tailwind) and component-based (Bootstrap) design systems.

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Brew & Focus framework demonstrations and project entry point.">
+  <title>Brew &amp; Focus — Framework demos</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #2c211b; background: #fbf8f3; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { background: #4b2e22; color: white; }
+    nav, main, footer { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+    nav { min-height: 4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    nav a { color: white; }
+    .links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    main { padding-block: clamp(3rem, 8vw, 6rem); }
+    h1 { max-width: 14ch; font-size: clamp(2.5rem, 7vw, 4.5rem); line-height: 1.05; margin: 0 0 1rem; }
+    .intro { max-width: 42rem; font-size: 1.15rem; line-height: 1.6; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; margin-top: 2.5rem; }
+    .card { display: flex; flex-direction: column; gap: .75rem; padding: 1.5rem; border: 1px solid #e4d9cf; border-radius: .75rem; background: white; }
+    .card h2 { margin: 0; }
+    .card p { margin: 0; line-height: 1.5; }
+    .button { align-self: start; margin-top: .5rem; padding: .65rem 1rem; border-radius: .4rem; color: white; background: #714a31; font-weight: 650; text-decoration: none; }
+    .button:hover, .button:focus-visible { background: #4b2e22; }
+    footer { padding-block: 1.5rem; border-top: 1px solid #e4d9cf; color: #59483e; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <a href="index.html"><strong>Brew &amp; Focus</strong></a>
+      <div class="links">
+        <a href="bootstrap-demo/index.html">Bootstrap demo</a>
+        <a href="tailwind-demo/services.html">Tailwind services</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <p>Framework demonstrations</p>
+    <h1>Welcome to Brew &amp; Focus</h1>
+    <p class="intro">Choose either independently accessible frontend demonstration. Both preserve their existing framework and use the shared project image folder.</p>
+    <section class="cards" aria-label="Available frontend demonstrations">
+      <article class="card">
+        <h2>Bootstrap</h2>
+        <p>The existing Bootstrap page with its navigation, FAQ accordion, and café introduction.</p>
+        <a class="button" href="bootstrap-demo/index.html">Open Bootstrap demo</a>
+      </article>
+      <article class="card">
+        <h2>Tailwind CSS</h2>
+        <p>The existing responsive services page with shared coffee shop imagery.</p>
+        <a class="button" href="tailwind-demo/services.html">Open Tailwind demo</a>
+      </article>
+    </section>
+  </main>
+  <footer>Framework clients are separate demonstrations. Shared API integration is prepared for a future backend phase.</footer>
+</body>
+</html>
