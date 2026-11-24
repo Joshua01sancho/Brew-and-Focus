@@ -2,7 +2,7 @@
 
 ## Current prerequisites
 
-- Node.js 22.12+ or 24.x for the project toolchain; `.nvmrc` selects the supported Node 24 line. The environment used here has Node.js 26.13.1 and npm 11.20.0. Prisma commands were validated with that runtime, but Prisma's published v7 system requirements do not list Node 26 as supported. Use Node 24 for continued Prisma work.
+- Node.js 22.18+ or 24.4+ for the project toolchain; `.nvmrc` selects the supported Node 24 line. The environment used here has Node.js 26.13.1 and npm 11.20.0. Prisma commands were validated with that runtime, but Prisma's published v7 system requirements do not list Node 26 as supported. Use Node 24 for continued Prisma work.
 - Internet access to load Bootstrap, Font Awesome, and Tailwind CDN assets referenced by the existing HTML.
 
 The HTML demos can still be opened directly in a browser. For consistent relative image paths, run them from the repository root with the commands below.
@@ -27,11 +27,15 @@ Stop either preview with Ctrl+C. The static server binds to loopback only, serve
 
 ## Dependencies and environment
 
-No npm packages are required or installed for the current project scripts. There are no application environment variables or secrets to configure yet. Do not put credentials in source control; future environment variable names and `.env.example` values should be added when actual services are selected.
+The static preview commands have no npm package dependencies. The API and Prisma foundation use the dependencies in `package.json`. The local `.env` holds database credentials and stays git-ignored; `.env.example` lists safe placeholders and non-secret API settings.
 
 ## Backend status
 
-The Phase 3 foundation includes Prisma ORM 7, the PostgreSQL driver adapter, a schema, migration scripts, and an idempotent roles seed. No Express API exists.
+The foundation includes Prisma ORM 7, a PostgreSQL schema and applied migration, plus an Express 5 API shell. The API has no customer/business routes or authentication yet.
+
+## API foundation
+
+Start the API in development mode with `npm run api:dev`, or without file watching with `npm run api:start`. It listens on `http://127.0.0.1:3000` by default. Check liveness at `http://127.0.0.1:3000/api/v1/health/live` and database readiness at `http://127.0.0.1:3000/api/v1/health/ready`. `API_PORT`, `LOG_LEVEL`, `NODE_ENV`, and `CORS_ORIGINS` are configurable in `.env`; allowed origins are comma-separated and must be explicit. The current defaults allow the local static previews on ports/hosts documented in `.env.example`.
 
 ## PostgreSQL and Prisma
 

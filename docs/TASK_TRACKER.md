@@ -10,7 +10,7 @@ Statuses follow the master directive: NOT STARTED, PLANNED, IN PROGRESS, IMPLEME
 | M1 | Project foundation | COMPLETED | Owner approved Phase 1. Both static preview commands returned the expected HTML and served an image asset successfully; ignore rules and setup/backend-boundary docs are in place. |
 | M2 | Frontend structure and API clients | COMPLETED | Added root entry point, aligned navigation, preserved original page/assets paths, and prepared shared fetch client modules for both frontends. No backend calls are made. |
 | M3 | PostgreSQL/Prisma foundation | COMPLETED | Initial migration applied to local `brew_focus_dev`; database connection verified; idempotent seed created the three required role records. |
-| M4 | Express API foundation | NOT STARTED | Depends on M1; stable `/api/v1`, validation/errors/logging/health behavior. |
+| M4 | Express API foundation | COMPLETED | Express 5 API, validated config, CORS/security middleware, JSON request validation support, structured request logging, error handling, and database-backed readiness checks implemented and smoke-verified. |
 | M5 | Authentication and authorization | NOT STARTED | Depends on M3/M4; ownership and role tests pass. |
 | M6 | Core modules | NOT STARTED | Depends on M5; complete each ordered module before its dependent module. |
 | M7 | Both frontend integrations | NOT STARTED | Depends on stable APIs; equivalent workflows use same backend. |
@@ -62,9 +62,21 @@ Statuses follow the master directive: NOT STARTED, PLANNED, IN PROGRESS, IMPLEME
 | Apply migration and verify PostgreSQL connectivity | COMPLETED | `prisma migrate deploy` applied `20261123230000_initial`; a direct PostgreSQL query confirmed connectivity and the applied migration record. |
 | Audit installed dependencies | COMPLETED | npm reports zero known vulnerabilities after applying the patched Effect 3.22.1 transitive version. |
 
+## Phase 4 task register
+
+| Task | Status | Notes |
+|---|---|---|
+| Initialize Express API and versioned routing | COMPLETED | API runs on loopback port 3000 by default; routes mount under `/api/v1`. |
+| Validate environment configuration | COMPLETED | Zod validates database URL, mode, port, log level, and explicit CORS origins. |
+| Configure security, CORS, JSON parsing, and request logging | COMPLETED | Helmet, explicit CORS allowlist, 100 KB JSON limit, request IDs, and structured logs without request headers. |
+| Add request validation and centralized error handling | COMPLETED | Zod-compatible validation middleware plus consistent JSON errors for validation, malformed/large bodies, CORS denial, not found, and unexpected errors. |
+| Add liveness and readiness routes | COMPLETED | Live and database-backed ready routes return expected responses against local PostgreSQL. |
+| Verify API smoke behavior | COMPLETED | Live/ready returned 200; readiness reported database OK; allowed CORS returned the configured origin; denied CORS returned 403; invalid JSON returned 400; unknown route returned 404. |
+
 ## Active blockers and decisions
 
 - No active Phase 3 blocker. The local development migration and built-in role seed are applied. The local connection string remains in ignored `.env` and must not be committed.
+- No active Phase 4 blocker. Business routes, authentication, authorization, and rate limiting remain scheduled for later phases.
 - **Open planning decisions:** production branding (existing pages retain “Coffee Haven”), database hosting, auth mode, workspace/time-zone rules, payment provider, image storage, deployment and privacy requirements. See the audit and design docs.
 
 ## Update protocol

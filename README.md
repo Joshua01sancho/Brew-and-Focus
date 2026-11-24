@@ -4,7 +4,11 @@
 
 ## Local preview
 
-With Node.js 22.12+ or 24.x, run `npm run dev:bootstrap` or `npm run dev:tailwind` from the repository root, then open the local URL printed in the terminal. No npm dependencies are required for the static previews. Node 24 is recommended for Prisma commands. See [Development Setup](docs/DEVELOPMENT_SETUP.md).
+With Node.js 22.18+ or 24.4+, run `npm run dev:bootstrap` or `npm run dev:tailwind` from the repository root, then open the local URL printed in the terminal. No npm dependencies are required for the static previews. Node 24 is recommended for Prisma commands. See [Development Setup](docs/DEVELOPMENT_SETUP.md).
+
+## API foundation
+
+Run `npm run api:dev` to start the Express API, then check `http://127.0.0.1:3000/api/v1/health/live` and `/api/v1/health/ready`. See [Development Setup](docs/DEVELOPMENT_SETUP.md) for environment configuration.
 
 ## Lab Objectives Covered
 - Used Bootstrap and Tailwind CSS to style responsive layouts.

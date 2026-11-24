@@ -13,10 +13,12 @@ This checklist records requirements and future review items from the master dire
 
 - [x] Select supported Node.js version and compatible dependencies before installation. Prisma 7 tooling is pinned to the documented Node 22.12+/24.x range; `.nvmrc` selects Node 24.
 - [ ] Keep secrets outside source control; provide documented environment variable names and safe examples without real credentials.
-- [ ] Establish environment-specific configuration and secure production defaults.
-- [ ] Configure HTTPS at deployment boundary, security headers, request size limits, and restrictive CORS origins.
-- [ ] Centralize errors; suppress stack traces and internal implementation details in production responses.
-- [ ] Ensure logs exclude passwords, access tokens, session identifiers, and payment-sensitive data.
+- [x] Establish environment-specific configuration and secure production defaults. Required database URL and validated port, log level, mode, and CORS origin config are loaded from the local environment.
+- [ ] Configure HTTPS at deployment boundary; HTTPS is a deployment-phase item.
+- [x] Apply security headers, JSON request size limit, and restrictive explicit CORS origins in the API foundation.
+- [x] Centralize errors; responses suppress stack traces and internal implementation details.
+- [x] Keep request logs to request ID, method, path, and status; credentials and headers are not serialized.
+- [x] Validate JSON body size and return generic errors without stack traces or request payloads.
 - [ ] Review CDN strategy, version pinning/integrity where applicable, and content security policy.
 
 ## Identity and authorization (Phase 5)

@@ -2,7 +2,7 @@
 
 ## Current state
 
-The repository contains a root landing page, a Bootstrap page in `bootstrap-demo/`, and a Tailwind services page in `tailwind-demo/`. Both framework pages remain independently accessible and load framework resources from CDNs. Shared images live in root `images/`. Phase 1 adds a dependency-free Node static preview utility under `scripts/`; it is not an API or production server. Phase 2 adds a reusable browser fetch client and per-frontend entry modules. Phase 3 adds Prisma ORM 7/PostgreSQL schema and migrations; the initial migration and built-in roles are applied to local development PostgreSQL. No API is configured. This document describes a proposed target architecture, not a deployed service.
+The repository contains a root landing page, a Bootstrap page in `bootstrap-demo/`, and a Tailwind services page in `tailwind-demo/`. Both framework pages remain independently accessible and load framework resources from CDNs. Shared images live in root `images/`. Phase 1 adds a dependency-free Node static preview utility under `scripts/`; it is not an API or production server. Phase 2 adds a reusable browser fetch client and per-frontend entry modules. Phase 3 adds Prisma ORM 7/PostgreSQL schema and migrations; the initial migration and built-in roles are applied to local development PostgreSQL. Phase 4 adds Express 5, environment validation, security and CORS middleware, structured request logging, centralized errors, request validation support, and liveness/readiness endpoints. Business APIs remain planned.
 
 ## Target context
 
