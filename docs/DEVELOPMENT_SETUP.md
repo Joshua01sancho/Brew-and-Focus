@@ -33,7 +33,7 @@ The customer UI is split across Home (`/`), Workspace (`/services.html`), Menu a
 
 ## Vercel deployment preparation
 
-The repository includes a Vercel Node.js function entry at `api/index.js` that exports the existing Express app. Its build command generates the Prisma Client and assembles the customer pages, frontend assets, images, and legacy redirects into the ignored `public/` output directory. Vercel serves that directory as static assets and deploys the API function separately. No production database or Vercel project is provisioned by this repository change.
+The repository exports the existing Express app from the root `index.js`, which Vercel recognizes as the application entry point. Its build command generates the Prisma Client and assembles the customer pages, frontend assets, images, and legacy redirects into the ignored `public/` output directory. Vercel serves that directory as static assets and routes application requests to Express. No production database or Vercel project is provisioned by this repository change.
 
 To deploy, import this Git repository into Vercel with the project root set to the repository root. Configure a hosted PostgreSQL `DATABASE_URL` in Vercel for Production and Preview environments as appropriate. Add `NODE_ENV=production`, `ENABLE_DEV_PAYMENTS=false`, `LOG_LEVEL=info`, and `CORS_ORIGINS` containing the exact deployed site origin(s), without a trailing slash. Configure the database provider's pooled connection URL for runtime if offered, and a direct URL only if required for migration operations. Do not copy the local `.env` into Git or paste its credentials into documentation.
 

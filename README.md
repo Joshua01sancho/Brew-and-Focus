@@ -65,7 +65,7 @@ The API listens on port 3000. Check `/api/v1/health/live` for liveness and `/api
 
 ## Deployment
 
-The repository includes Vercel configuration and a serverless API entry point. A hosted PostgreSQL database and production environment variables must be configured in Vercel before deployment. See the [deployment setup guide](docs/DEVELOPMENT_SETUP.md#vercel-deployment-preparation).
+The repository includes Vercel configuration and exports the Express application from its root entry point. A hosted PostgreSQL database and production environment variables must be configured in Vercel before deployment. See the [deployment setup guide](docs/DEVELOPMENT_SETUP.md#vercel-deployment-preparation).
 
 ## Project documentation
 
