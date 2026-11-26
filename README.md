@@ -1,52 +1,77 @@
 # Brew & Focus
 
-Brew & Focus is a café website with menu browsing, workspace booking, customer accounts, cart and order history, and contact enquiries. The customer experience is one multi-page website styled with Bootstrap and backed by a shared Express API and PostgreSQL database.
+Brew & Focus is a café and workspace website for browsing the menu, finding a place to work, requesting a booking, and managing customer orders.
+
+## Features
+
+- Browse coffee, tea, and pastries with café photography and prices in Zambian kwacha.
+- Explore workspace options with capacity, room size, hourly pricing, and availability.
+- Create an account, manage account details, and sign in.
+- Add menu items to a cart, place orders, and view order history.
+- Send enquiries through the contact form.
+- Use a shared API and PostgreSQL database for customer and business data.
+
+Payment processing is not connected. Development payment simulation is disabled in production. Password recovery email requires SMTP configuration.
+
+## Technology
+
+- Customer website: HTML, CSS, JavaScript, Bootstrap
+- API: Node.js and Express
+- Database: PostgreSQL with Prisma
+- Deployment configuration: Vercel
 
 ## Run locally
 
 Requirements: Node.js 24 and PostgreSQL.
 
-1. Install dependencies with `npm ci`.
-2. Copy `.env.example` to `.env` and set `DATABASE_URL` for your local PostgreSQL database. Keep `.env` private; it is ignored by Git.
-3. Apply migrations and load the development catalog:
+1. Install packages:
 
-   ```powershell
+   ```sh
+   npm ci
+   ```
+
+2. Copy `.env.example` to `.env` and set `DATABASE_URL` for your PostgreSQL database. Keep `.env` private; it is ignored by Git.
+3. Prepare the database:
+
+   ```sh
    npm run db:validate
    npm run db:generate
    npm run db:migrate:dev
    npm run db:seed
    ```
 
-4. Start the API in one terminal with `npm run api:dev`.
-5. Start the website in another terminal with `npm run dev` and open <http://127.0.0.1:4173/>.
+4. Start the API in one terminal:
 
-The API listens on port 3000. Liveness and database readiness endpoints are `/api/v1/health/live` and `/api/v1/health/ready`. Detailed configuration is in [Development Setup](docs/DEVELOPMENT_SETUP.md).
+   ```sh
+   npm run api:dev
+   ```
 
-## Main pages
+5. Start the website in another terminal:
 
-- Home: `/`
-- Workspace reservations: `/services.html`
-- Menu and contact: `/menu.html`
-- Customer account, cart, and orders: `/login.html`
+   ```sh
+   npm run dev
+   ```
 
-The menu and workspace pages use local photography in `images/`. Bootstrap is the website's styling framework.
+6. Open <http://127.0.0.1:4173/>.
 
-## Deployment status
+The API listens on port 3000. Check `/api/v1/health/live` for liveness and `/api/v1/health/ready` for database readiness. For environment details and database instructions, see [Development Setup](docs/DEVELOPMENT_SETUP.md).
 
-Vercel configuration is included in `vercel.json` with an API function entry at `api/index.js`. Deployment still requires a hosted PostgreSQL database and production environment variables configured in Vercel. See [Vercel and environment setup](docs/DEVELOPMENT_SETUP.md#vercel-deployment-preparation). The hosted database migrations and starter catalog data have been applied.
+## Pages
 
-Real payment processing is not configured; keep `ENABLE_DEV_PAYMENTS=false` in production. Password recovery email is unavailable until SMTP settings and a recovery URL are configured.
+- `/` — Home
+- `/services.html` — Workspaces and booking
+- `/menu.html` — Menu and contact
+- `/login.html` — Account, cart, and orders
 
-## Team
+## Deployment
 
-- Joshua Musukambale — 2021418821
-- MikeMike Shatamuka — 2021453006
+The repository includes Vercel configuration and a serverless API entry point. A hosted PostgreSQL database and production environment variables must be configured in Vercel before deployment. See the [deployment setup guide](docs/DEVELOPMENT_SETUP.md#vercel-deployment-preparation).
 
-## Engineering documentation
+## Project documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
-- [Database design](docs/DATABASE_DESIGN.md)
 - [API specification](docs/API_SPECIFICATION.md)
+- [Database design](docs/DATABASE_DESIGN.md)
+- [Security checklist](docs/SECURITY_CHECKLIST.md)
 - [Implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md)
 - [Task tracker](docs/TASK_TRACKER.md)
-- [Security checklist](docs/SECURITY_CHECKLIST.md)
