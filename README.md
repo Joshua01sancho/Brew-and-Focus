@@ -1,56 +1,52 @@
-# CSC 4035 Lab 5_Frameworks
+# Brew & Focus
 
-> The original lab notes below are retained. The current repository also contains a Brew & Focus engineering foundation in progress; see [the Phase 0 audit](docs/PROJECT_AUDIT.md), [development setup](docs/DEVELOPMENT_SETUP.md), and [task tracker](docs/TASK_TRACKER.md).
+Brew & Focus is a café website with menu browsing, workspace booking, customer accounts, cart and order history, and contact enquiries. The customer experience is one multi-page website styled with Bootstrap and backed by a shared Express API and PostgreSQL database.
 
-## Brew & Focus website
+## Run locally
 
-This repository now has one customer website at the project root. Start it with `npm run dev` and open `http://127.0.0.1:4173/`. The former framework-specific paths redirect to this same site; Bootstrap is the page styling framework. Start the API separately with `npm run api:dev`. See [Development Setup](docs/DEVELOPMENT_SETUP.md).
+Requirements: Node.js 24 and PostgreSQL.
 
-## API foundation
+1. Install dependencies with `npm ci`.
+2. Copy `.env.example` to `.env` and set `DATABASE_URL` for your local PostgreSQL database. Keep `.env` private; it is ignored by Git.
+3. Apply migrations and load the development catalog:
 
-Run `npm run api:dev` to start the Express API, then check `http://127.0.0.1:3000/api/v1/health/live` and `/api/v1/health/ready`. See [Development Setup](docs/DEVELOPMENT_SETUP.md) for environment configuration.
+   ```powershell
+   npm run db:validate
+   npm run db:generate
+   npm run db:migrate:dev
+   npm run db:seed
+   ```
 
-The API includes customer authentication and business routes for the menu, bookings, carts, orders, payment tracking, and enquiries. The customer website uses the shared `/api/v1` services. SMTP settings are required to deliver password reset links; see the setup guide before relying on account recovery.
+4. Start the API in one terminal with `npm run api:dev`.
+5. Start the website in another terminal with `npm run dev` and open <http://127.0.0.1:4173/>.
 
-## Lab Objectives Covered
-- Used Bootstrap and Tailwind CSS to style responsive layouts.
-- Applied both utility-first (Tailwind) and component-based (Bootstrap) design systems.
-- Built a React.js app using components, props, and `useState()`.
-- Compared manual DOM manipulation (in previous vanilla JS) with React's declarative approach.
+The API listens on port 3000. Liveness and database readiness endpoints are `/api/v1/health/live` and `/api/v1/health/ready`. Detailed configuration is in [Development Setup](docs/DEVELOPMENT_SETUP.md).
 
----
+## Main pages
 
-## 1. Bootstrap Demo
-- Created a page with:
-  - A responsive **navbar**
-  - A **two-column layout** using the grid system
-  - A **styled button and alert**
-- Used Bootstrap via CDN with no custom CSS.
+- Home: `/`
+- Workspace reservations: `/services.html`
+- Menu and contact: `/menu.html`
+- Customer account, cart, and orders: `/login.html`
 
-Folder: `lab5-frameworks/bootstrap-demo/`
+The menu and workspace pages use local photography in `images/`. Bootstrap is the website's styling framework.
 
-# 2. Tailwind CSS Demo
- Designed a **responsive card layout** using Tailwind classes:
-  Includes image, heading, text, and call-to-action button
- Used utility classes like `bg-white`, `rounded`, `text-amber-900`, and `md:grid-cols-2`.
+## Deployment status
 
-**Folder**: `lab5-frameworks/tailwind-demo/`
+Vercel configuration is included in `vercel.json` with an API function entry at `api/index.js`. Deployment still requires a hosted PostgreSQL database and production environment variables configured in Vercel. See [Vercel and environment setup](docs/DEVELOPMENT_SETUP.md#vercel-deployment-preparation). The hosted database migrations and starter catalog data have been applied.
 
----
+Real payment processing is not configured; keep `ENABLE_DEV_PAYMENTS=false` in production. Password recovery email is unavailable until SMTP settings and a recovery URL are configured.
 
-# React Demo
-- Built an interactive **welcome component** in React:
-  - Used **props** to display a name
-  - Used `useState()` to toggle a message visibility
-  - Styled with **Tailwind CSS** and included background + dynamic UI
-- Hosted on CodeSandbox
+## Team
 
-**Folder**: `lab5-frameworks/react-demo/`  
-**Link**: https://codesandbox.io/p/devbox/focused-haibt-fqr338
+- Joshua Musukambale — 2021418821
+- MikeMike Shatamuka — 2021453006
 
-# Group Members
-- Joshua Musukambale 2021418821
-- MikeMike Shatamuka 2021453006
+## Engineering documentation
 
----
-
+- [Architecture](docs/ARCHITECTURE.md)
+- [Database design](docs/DATABASE_DESIGN.md)
+- [API specification](docs/API_SPECIFICATION.md)
+- [Implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md)
+- [Task tracker](docs/TASK_TRACKER.md)
+- [Security checklist](docs/SECURITY_CHECKLIST.md)
