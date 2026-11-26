@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "node scripts/serve-static.mjs index.html",
-    "vercel:build": "prisma generate --config prisma.config.ts",
+    "vercel:build": "prisma generate --config prisma.config.ts && node scripts/prepare-vercel-output.mjs",
     "db:format": "prisma format --schema backend/prisma/schema.prisma",
     "db:validate": "prisma validate --config prisma.config.ts",
     "db:generate": "prisma generate --config prisma.config.ts",

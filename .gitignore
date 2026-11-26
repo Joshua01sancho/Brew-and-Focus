@@ -13,6 +13,7 @@ pnpm-debug.log*
 # Generated output and test artifacts
 dist/
 build/
+public/
 coverage/
 playwright-report/
 test-results/
