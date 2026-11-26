@@ -1,4 +1,5 @@
 import cors from 'cors';
+import cookieParser from 'cookie-parser';
 import express from 'express';
 import helmet from 'helmet';
 import { env } from './config/env.js';
@@ -14,6 +15,7 @@ app.disable('x-powered-by');
 app.use(requestLogger);
 app.use(helmet());
 app.use(cors({
+  credentials: true,
   origin(origin, callback) {
     if (!origin || env.CORS_ORIGINS.includes(origin)) {
       return callback(null, true);
@@ -21,6 +23,7 @@ app.use(cors({
     return callback(new HttpError(403, 'CORS_ORIGIN_DENIED', 'This origin is not allowed.'));
   },
 }));
+app.use(cookieParser());
 app.use(express.json({ limit: '100kb' }));
 app.use('/api/v1', apiV1Router);
 app.use(notFound);

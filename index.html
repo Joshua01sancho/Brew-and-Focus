@@ -1,58 +1,15 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Brew & Focus framework demonstrations and project entry point.">
-  <title>Brew &amp; Focus — Framework demos</title>
-  <style>
-    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #2c211b; background: #fbf8f3; }
-    * { box-sizing: border-box; }
-    body { margin: 0; }
-    header { background: #4b2e22; color: white; }
-    nav, main, footer { width: min(100% - 2rem, 68rem); margin-inline: auto; }
-    nav { min-height: 4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-    nav a { color: white; }
-    .links { display: flex; gap: 1rem; flex-wrap: wrap; }
-    main { padding-block: clamp(3rem, 8vw, 6rem); }
-    h1 { max-width: 14ch; font-size: clamp(2.5rem, 7vw, 4.5rem); line-height: 1.05; margin: 0 0 1rem; }
-    .intro { max-width: 42rem; font-size: 1.15rem; line-height: 1.6; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; margin-top: 2.5rem; }
-    .card { display: flex; flex-direction: column; gap: .75rem; padding: 1.5rem; border: 1px solid #e4d9cf; border-radius: .75rem; background: white; }
-    .card h2 { margin: 0; }
-    .card p { margin: 0; line-height: 1.5; }
-    .button { align-self: start; margin-top: .5rem; padding: .65rem 1rem; border-radius: .4rem; color: white; background: #714a31; font-weight: 650; text-decoration: none; }
-    .button:hover, .button:focus-visible { background: #4b2e22; }
-    footer { padding-block: 1.5rem; border-top: 1px solid #e4d9cf; color: #59483e; }
-  </style>
-</head>
-<body>
-  <header>
-    <nav aria-label="Main navigation">
-      <a href="index.html"><strong>Brew &amp; Focus</strong></a>
-      <div class="links">
-        <a href="bootstrap-demo/index.html">Bootstrap demo</a>
-        <a href="tailwind-demo/services.html">Tailwind services</a>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Coffee, thoughtful breaks, and space to focus at Brew & Focus."><meta name="theme-color" content="#f6f0e8"><title>Brew &amp; Focus | Home</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="frontend/shared/customer-app.css"></head><body class="bootstrap-build"><header class="bf-site-header"><nav class="bf-nav container" aria-label="Main navigation"><a class="bf-brand" href="index.html" aria-label="Brew and Focus home">BREW <span>&amp;</span> FOCUS</a><button class="bf-nav-toggle" type="button" aria-expanded="false" aria-controls="bf-nav-links" aria-label="Open navigation"><span></span><span></span><span></span></button><div class="bf-nav-links" id="bf-nav-links"><a href="index.html">Home</a><a href="services.html">Workspace</a><a href="menu.html">Menu</a><a href="menu.html#bf-contact-title">Contact</a><a class="bf-nav-account" href="login.html">My account <span aria-hidden="true">↗</span></a></div></nav></header><main>    <section class="bf-hero-wrap">
+      <div class="container bf-hero">
+        <div class="bf-hero-copy">
+          <p class="bf-eyebrow">A little room to think</p>
+          <h1>Coffee for your day.<br><em>Space for your ideas.</em></h1>
+          <p class="bf-hero-text">Settle in with a well-made coffee, something lovely from the menu, and a place to focus.</p>
+          <div class="bf-hero-actions"><a class="bf-button bf-button-primary" href="menu.html">Explore the menu <span aria-hidden="true">↓</span></a><a class="bf-text-link" href="services.html">Find your workspace <span aria-hidden="true">→</span></a></div>
+          <div class="bf-hero-note"><span class="bf-note-mark" aria-hidden="true">✳</span><span>Good coffee. Calm corners. Your kind of day.</span></div>
+        </div>
+        <div class="bf-hero-visual"><img src="images/coozy.jpeg" alt="A warm, sunlit café workspace"><div class="bf-image-caption"><span>MAKE YOURSELF AT HOME</span><span aria-hidden="true">✳</span></div></div>
       </div>
-    </nav>
-  </header>
-  <main>
-    <p>Framework demonstrations</p>
-    <h1>Welcome to Brew &amp; Focus</h1>
-    <p class="intro">Choose either independently accessible frontend demonstration. Both preserve their existing framework and use the shared project image folder.</p>
-    <section class="cards" aria-label="Available frontend demonstrations">
-      <article class="card">
-        <h2>Bootstrap</h2>
-        <p>The existing Bootstrap page with its navigation, FAQ accordion, and café introduction.</p>
-        <a class="button" href="bootstrap-demo/index.html">Open Bootstrap demo</a>
-      </article>
-      <article class="card">
-        <h2>Tailwind CSS</h2>
-        <p>The existing responsive services page with shared coffee shop imagery.</p>
-        <a class="button" href="tailwind-demo/services.html">Open Tailwind demo</a>
-      </article>
     </section>
-  </main>
-  <footer>Framework clients are separate demonstrations. Shared API integration is prepared for a future backend phase.</footer>
-</body>
-</html>
+
+<section class="container bf-home-links"><a href="menu.html" class="bf-home-card"><img src="images/pastries.jpg" alt="Pastries from the Brew &amp; Focus menu" loading="lazy"><span><small>SEE WHAT’S BREWING</small><strong>Explore the menu <b aria-hidden="true">↗</b></strong></span></a><a href="services.html" class="bf-home-card"><img src="images/coozy.jpeg" alt="Workspace at Brew &amp; Focus" loading="lazy"><span><small>MAKE SPACE FOR IDEAS</small><strong>Book a workspace <b aria-hidden="true">↗</b></strong></span></a></section></main><footer class="bf-site-footer"><div class="container bf-footer-inner"><a class="bf-brand" href="index.html">BREW <span>&amp;</span> FOCUS</a><p>Take a breath. Find your focus.</p><span>© 2026 Brew &amp; Focus</span></div></footer><script type="module" src="frontend/app.js"></script></body></html>

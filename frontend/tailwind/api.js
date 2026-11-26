@@ -1,4 +1,5 @@
 import { createApiClient } from '../shared/api-client.js';
+import { mountCustomerApp } from '../shared/customer-app.js';
 
-// The API is not available yet; feature modules can import this client when endpoints exist.
 export const api = createApiClient();
+mountCustomerApp({ api, root: document.querySelector('#customer-app') });

@@ -45,18 +45,20 @@ enum EnquiryStatus {
 }
 
 model User {
-  id              String           @id @default(uuid()) @db.Uuid
-  email           String           @unique @db.VarChar(320)
-  passwordHash    String           @db.VarChar(255)
-  isActive        Boolean          @default(true)
-  createdAt       DateTime         @default(now()) @db.Timestamptz(3)
-  updatedAt       DateTime         @updatedAt @db.Timestamptz(3)
-  roleAssignments UserRole[]
-  bookings        Booking[]
-  cart            Cart?
-  orders          Order[]
-  contactMessages ContactMessage[]
-  auditEvents     AuditLog[]
+  id                  String               @id @default(uuid()) @db.Uuid
+  email               String               @unique @db.VarChar(320)
+  passwordHash        String               @db.VarChar(255)
+  isActive            Boolean              @default(true)
+  createdAt           DateTime             @default(now()) @db.Timestamptz(3)
+  updatedAt           DateTime             @updatedAt @db.Timestamptz(3)
+  roleAssignments     UserRole[]
+  bookings            Booking[]
+  cart                Cart?
+  orders              Order[]
+  contactMessages     ContactMessage[]
+  auditEvents         AuditLog[]
+  sessions            Session[]
+  passwordResetTokens PasswordResetToken[]
 
   @@map("User")
 }
@@ -128,14 +130,17 @@ model ProductImage {
 }
 
 model Workspace {
-  id          String    @id @default(uuid()) @db.Uuid
-  name        String    @unique @db.VarChar(160)
-  description String?   @db.Text
-  capacity    Int
-  isAvailable Boolean   @default(true)
-  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
-  updatedAt   DateTime  @updatedAt @db.Timestamptz(3)
-  bookings    Booking[]
+  id                   String    @id @default(uuid()) @db.Uuid
+  name                 String    @unique @db.VarChar(160)
+  description          String?   @db.Text
+  capacity             Int
+  areaSquareMeters     Int?
+  hourlyRateMinorUnits Int       @default(0)
+  currencyCode         String    @default("ZMW") @db.Char(3)
+  isAvailable          Boolean   @default(true)
+  createdAt            DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt            DateTime  @updatedAt @db.Timestamptz(3)
+  bookings             Booking[]
 
   @@map("Workspace")
 }
@@ -260,4 +265,32 @@ model AuditLog {
   @@index([actorId, createdAt])
   @@index([targetType, targetId, createdAt])
   @@map("AuditLog")
+}
+
+model Session {
+  id            String   @id @default(uuid()) @db.Uuid
+  userId        String   @db.Uuid
+  tokenHash     String   @unique @db.Char(64)
+  csrfTokenHash String   @db.Char(64)
+  expiresAt     DateTime @db.Timestamptz(3)
+  createdAt     DateTime @default(now()) @db.Timestamptz(3)
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+  @@index([expiresAt])
+  @@map("Session")
+}
+
+model PasswordResetToken {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @db.Uuid
+  tokenHash  String    @unique @db.Char(64)
+  expiresAt  DateTime  @db.Timestamptz(3)
+  consumedAt DateTime? @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+  @@index([expiresAt])
+  @@map("PasswordResetToken")
 }

@@ -3,13 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Brew & Focus static framework demos and planned application foundation",
+  "description": "Brew & Focus customer website and application API",
   "engines": {
     "node": "^22.18.0 || ^24.4.0"
   },
   "scripts": {
-    "dev:bootstrap": "node scripts/serve-static.mjs bootstrap-demo/index.html",
-    "dev:tailwind": "node scripts/serve-static.mjs tailwind-demo/services.html",
+    "dev": "node scripts/serve-static.mjs index.html",
+    "vercel:build": "prisma generate --config prisma.config.ts",
     "db:format": "prisma format --schema backend/prisma/schema.prisma",
     "db:validate": "prisma validate --config prisma.config.ts",
     "db:generate": "prisma generate --config prisma.config.ts",
@@ -22,10 +22,14 @@
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
     "helmet": "^8.3.0",
+    "nodemailer": "^10.6.1",
     "pg": "^8.23.1",
     "pino": "^10.4.0",
     "pino-http": "^11.0.0",

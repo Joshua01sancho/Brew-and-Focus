@@ -1,0 +1,32 @@
+import { z } from 'zod';
+
+const id = z.uuid();
+const page = z.coerce.number().int().min(1).default(1);
+const pageSize = z.coerce.number().int().min(1).max(100).default(20);
+const optionalSearch = z.string().trim().max(120).optional();
+const currency = z.string().trim().toUpperCase().regex(/^[A-Z]{3}$/);
+const name = z.string().trim().min(1).max(160);
+const optionalDescription = z.string().trim().max(5000).optional().nullable();
+const dateTime = z.iso.datetime({ offset: true });
+
+export const listCatalogSchema = z.object({ query: z.object({ page, pageSize, search: optionalSearch, categoryId: id.optional(), available: z.coerce.boolean().optional(), featured: z.coerce.boolean().optional() }) });
+export const categoryCreateSchema = z.object({ body: z.object({ name: z.string().trim().min(1).max(120), description: optionalDescription }) });
+export const categoryUpdateSchema = z.object({ params: z.object({ id }), body: z.object({ name: z.string().trim().min(1).max(120).optional(), description: optionalDescription, isArchived: z.boolean().optional() }).refine((value) => Object.keys(value).length > 0) });
+export const productCreateSchema = z.object({ body: z.object({ categoryId: id, name, description: optionalDescription, priceMinorUnits: z.number().int().positive(), currencyCode: currency, isAvailable: z.boolean().optional(), isFeatured: z.boolean().optional() }) });
+export const productUpdateSchema = z.object({ params: z.object({ id }), body: z.object({ categoryId: id.optional(), name: name.optional(), description: optionalDescription, priceMinorUnits: z.number().int().positive().optional(), currencyCode: currency.optional(), isAvailable: z.boolean().optional(), isFeatured: z.boolean().optional(), isArchived: z.boolean().optional() }).refine((value) => Object.keys(value).length > 0) });
+export const idParamSchema = z.object({ params: z.object({ id }) });
+export const workspaceCreateSchema = z.object({ body: z.object({ name, description: optionalDescription, capacity: z.number().int().positive(), areaSquareMeters: z.number().int().positive().nullable().optional(), hourlyRateMinorUnits: z.number().int().nonnegative().optional(), currencyCode: currency.optional(), isAvailable: z.boolean().optional() }) });
+export const workspaceUpdateSchema = z.object({ params: z.object({ id }), body: z.object({ name: name.optional(), description: optionalDescription, capacity: z.number().int().positive().optional(), areaSquareMeters: z.number().int().positive().nullable().optional(), hourlyRateMinorUnits: z.number().int().nonnegative().optional(), currencyCode: currency.optional(), isAvailable: z.boolean().optional() }).refine((value) => Object.keys(value).length > 0) });
+export const workspaceAvailabilitySchema = z.object({ query: z.object({ startsAt: dateTime, endsAt: dateTime }).refine((value) => Date.parse(value.endsAt) > Date.parse(value.startsAt), { path: ['endsAt'], message: 'End time must follow start time.' }).refine((value) => Date.parse(value.startsAt) > Date.now(), { path: ['startsAt'], message: 'Start time must be in the future.' }) });
+export const bookingCreateSchema = z.object({ body: z.object({ workspaceId: id, startsAt: dateTime, endsAt: dateTime, guestCount: z.number().int().positive() }).refine((value) => Date.parse(value.endsAt) > Date.parse(value.startsAt), { path: ['endsAt'], message: 'End time must follow start time.' }).refine((value) => Date.parse(value.startsAt) > Date.now(), { path: ['startsAt'], message: 'Start time must be in the future.' }) });
+export const bookingListSchema = z.object({ query: z.object({ page, pageSize, status: z.enum(['PENDING','CONFIRMED','CANCELLED','COMPLETED','REJECTED']).optional() }) });
+export const bookingStatusSchema = z.object({ params: z.object({ id }), body: z.object({ status: z.enum(['CONFIRMED','REJECTED','COMPLETED','CANCELLED']) }) });
+export const cartItemSchema = z.object({ body: z.object({ productId: id, quantity: z.number().int().min(1).max(99) }) });
+export const cartQuantitySchema = z.object({ params: z.object({ id }), body: z.object({ quantity: z.number().int().min(1).max(99) }) });
+export const orderListSchema = z.object({ query: z.object({ page, pageSize, status: z.enum(['PENDING','CONFIRMED','PREPARING','READY_FOR_COLLECTION','COMPLETED','CANCELLED']).optional() }) });
+export const orderStatusSchema = z.object({ params: z.object({ id }), body: z.object({ status: z.enum(['CONFIRMED','PREPARING','READY_FOR_COLLECTION','COMPLETED','CANCELLED']) }) });
+export const paymentSimulationSchema = z.object({ params: z.object({ orderId: id, paymentId: id }), body: z.object({ outcome: z.enum(['SUCCESSFUL', 'FAILED']) }) });
+export const paymentRefundSimulationSchema = z.object({ params: z.object({ orderId: id, paymentId: id }) });
+export const enquiryCreateSchema = z.object({ body: z.object({ name: z.string().trim().min(1).max(160), email: z.string().trim().toLowerCase().pipe(z.email().max(320)), category: z.string().trim().min(1).max(120), message: z.string().trim().min(1).max(10000) }) });
+export const enquiryListSchema = z.object({ query: z.object({ page, pageSize, status: z.enum(['NEW','IN_PROGRESS','RESPONDED','CLOSED']).optional() }) });
+export const enquiryStatusSchema = z.object({ params: z.object({ id }), body: z.object({ status: z.enum(['IN_PROGRESS','RESPONDED','CLOSED']) }) });
